@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FIFA World Cup 2026™ - Billetterie Officielle</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        body {
+            background: #0b1120;
+            color: #fff;
+            min-height: 100vh;
+        }
+        .hero {
+            background: linear-gradient(135deg, #0b1120 0%, #1a2a6b 50%, #0b1120 100%);
+            padding: 35px 20px 25px;
+            text-align: center;
+            border-bottom: 2px solid #f7931a;
+        }
+        .hero h1 {
+            font-size: 1.8em;
+            font-weight: 900;
+        }
+        .hero h1 span {
+            background: linear-gradient(90deg, #f7931a, #f1c40f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero p {
+            color: #8a9bb5;
+            margin-top: 8px;
+            font-size: 0.9em;
+        }
+        .crypto-badges {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+        .crypto-badge {
+            background: rgba(247,147,26,0.15);
+            border: 1px solid rgba(247,147,26,0.3);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75em;
+            font-weight: 600;
+            color: #f7931a;
+        }
+        .topbar {
+            background: #060b16;
+            padding: 10px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.75em;
+            color: #6a7a95;
+        }
+        .topbar .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #26a17b;
+            display: inline-block;
+            animation: blink 2s infinite;
+            margin-right: 5px;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+        .topbar a {
+            color: #f7931a;
+            text-decoration: none;
+            margin-left: 10px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 15px;
+        }
+        .match-card {
+            background: linear-gradient(135deg, #141d33, #1a2545);
+            border-radius: 14px;
+            margin-bottom: 18px;
+            overflow: hidden;
+            border: 1px solid #1e2d4a;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+        }
+        .match-head {
+            background: linear-gradient(90deg, #1a2a6b, #253a7a);
+            padding: 10px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8em;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .match-head .stadium {
+            color: #8a9bb5;
+            font-size: 0.9em;
+        }
+        .match-body {
+            padding: 14px;
+        }
+        .teams {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+        .team {
+            text-align: center;
+            flex: 1;
+        }
+        .team .flag {
+            font-size: 2.5em;
+            display: block;
+            margin-bottom: 4px;
+        }
+        .team .name {
+            font-weight: 700;
+            font-size: 0.95em;
+            color: #e8ecf4;
+        }
+        .vs {
+            font-size: 1.3em;
+            font-weight: 900;
+            color: #f7931a;
+            margin: 0 12px;
+        }
+        .match-info {
+            text-align: center;
+            color: #6a7a95;
+            font-size: 0.75em;
+            margin-bottom: 12px;
+        }
+        .ticket-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 8px;
+        }
+        .ticket-opt {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid #1e2d4a;
+            border-radius: 10px;
+            padding: 12px 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.25s;
+        }
+        .ticket-opt:hover {
+            border-color: #f7931a;
+            background: rgba(247,147,26,0.08);
+        }
+        .ticket-opt.selected {
+            border-color: #f7931a;
+            background: rgba(247,147,26,0.15);
+            box-shadow: 0 0 15px rgba(247,147,26,0.15);
+        }
+        .ticket-opt h4 {
+            font-size: 0.8em;
+            color: #c8d0dc;
+            margin-bottom: 4px;
+        }
+        .ticket-opt .price {
+            font-size: 1.2em;
+            font-weight: 800;
+            color: #f7931a;
+        }
+        .ticket-opt .price span {
+            font-size: 0.5em;
+            font-weight: 400;
+            color: #6a7a95;
+        }
+        .ticket-opt .avail {
+            font-size: 0.7em;
+            color: #6a7a95;
+            margin-top: 4px;
+        }
+        .ticket-opt .tag {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.6em;
+            font-weight: 600;
+            margin-top: 4px;
+        }
+        .tag-green { background: rgba(38,161,123,0.2); color: #26a17b; }
+        .tag-orange { background: rgba(247,147,26,0.2); color: #f7931a; }
+        .tag-red { background: rgba(231,76,60,0.2); color: #e74c3c; }
+        .btn {
+            padding: 12px 28px;
+            border: none;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 0.9em;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn-gold {
+            background: linear-gradient(90deg, #f7931a, #f1c40f);
+            color: #0b1120;
+        }
+        .btn-gold:hover {
+            transform: scale(1.03);
+            box-shadow: 0 5px 20px rgba(247,147,26,0.3);
+        }
+        .btn-primary {
+            background: linear-gradient(90deg, #1a2a6b, #2a3a8b);
+            color: white;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #f7931a;
+            color: #f7931a;
+        }
+        .btn-block { display: block; width: 100%; }
+        .btn-sm { padding: 8px 16px; font-size: 0.75em; }
+        #addArea {
+            text-align: center;
+            margin: 20px 0 80px;
+        }
+        #cartBtn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f7931a, #e67e22);
+            color: white;
+            border: none;
+            font-size: 1.4em;
+            cursor: pointer;
+            z-index: 999;
+            box-shadow: 0 6px 20px rgba(247,147,26,0.4);
+        }
+        #cartBadge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background: #e74c3c;
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            font-size: 0.5em;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #0b1120;
+        }
+        #cartPanel {
+            position: fixed;
+            bottom: 85px;
+            right: 20px;
+            background: #141d33;
+            border: 1px solid #1e2d4a;
+            border-radius: 14px;
+            padding: 18px;
+            width: 340px;
+            max-height: 450px;
+            overflow-y: auto;
+            z-index: 998;
+            display: none;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+            animation: slideUp 0.3s ease;
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        #cartPanel.open { display: block; }
+        #cartPanel h3 {
+            font-size: 1em;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f7931a;
+            margin-bottom: 10px;
+        }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            font-size: 0.8em;
+        }
+        .cart-item-info { flex: 1; }
+        .cart-item-title { font-weight: 600; color: #e8ecf4; }
+        .cart-item-detail { color: #6a7a95; font-size: 0.85em; }
+        .cart-item-price { font-weight: 700; color: #f7931a; margin: 0 8px; white-space: nowrap; }
+        .cart-remove {
+            background: rgba(231,76,60,0.2);
+            border: none;
+            color: #e74c3c;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 0.65em;
+        }
+        .cart-empty {
+            text-align: center;
+            color: #6a7a95;
+            padding: 20px 0;
+            font-size: 0.85em;
+        }
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.1em;
+            font-weight: 800;
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 2px solid #f7931a;
+            color: #f7931a;
+        }
+        #checkoutSection {
+            display: none;
+            background: #141d33;
+            border: 1px solid #1e2d4a;
+            border-radius: 14px;
+            padding: 22px;
+            max-width: 480px;
+            margin: 10px auto 50px;
+            animation: fadeIn 0.4s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        #checkoutSection.active { display: block; }
+        #checkoutSection h2 {
+            text-align: center;
+            font-size: 1.2em;
+            margin-bottom: 4px;
+        }
+        #checkoutSection .sub {
+            text-align: center;
+            color: #6a7a95;
+            font-size: 0.75em;
+            margin-bottom: 20px;
+        }
+        .form-group { margin-bottom: 14px; }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 0.8em;
+            color: #aabbd5;
+            font-weight: 500;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 11px 13px;
+            background: #0b1120;
+            border: 1px solid #1e2d4a;
+            border-radius: 8px;
+            color: white;
+            font-size: 0.9em;
+            transition: border 0.3s;
+        }
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #f7931a;
+            outline: none;
+        }
+        .form-group select option { background: #0b1120; color: white; }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .network-select {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin: 12px 0;
+        }
+        .network-opt {
+            padding: 12px 8px;
+            border: 1px solid #1e2d4a;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: rgba(255,255,255,0.02);
+        }
+        .network-opt.active {
+            border-color: #f7931a;
+            background: rgba(247,147,26,0.1);
+        }
+        .network-opt .coin-icon { font-size: 1.5em; display: block; }
+        .network-opt .coin-name { font-size: 0.75em; font-weight: 600; }
+        .network-opt .coin-desc { font-size: 0.6em; color: #6a7a95; }
+        .crypto-payment {
+            background: rgba(247,147,26,0.08);
+            border: 1px solid rgba(247,147,26,0.2);
+            border-radius: 12px;
+            padding: 15px;
+            margin: 15px 0;
+            text-align: center;
+        }
+        .crypto-payment .addr-box {
+            background: #0b1120;
+            padding: 10px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 0.7em;
+            word-break: break-all;
+            color: #f7931a;
+            margin-top: 8px;
+            border: 1px solid rgba(247,147,26,0.2);
+        }
+        .crypto-payment .copy-btn {
+            background: rgba(247,147,26,0.15);
+            border: 1px solid #f7931a;
+            color: #f7931a;
+            padding: 5px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 6px;
+            font-size: 0.75em;
+        }
+        #successPage {
+            display: none;
+            text-align: center;
+            padding: 50px 20px;
+            animation: fadeIn 0.6s ease;
+        }
+        #successPage.active { display: block; }
+        #successPage .check { font-size: 3.5em; margin-bottom: 15px; }
+        #successPage h2 { font-size: 1.4em; color: #26a17b; }
+        #successPage p { color: #8a9bb5; margin-top: 10px; line-height: 1.5; font-size: 0.9em; }
+        .footer {
+            text-align: center;
+            padding: 18px;
+            color: #3a4a65;
+            font-size: 0.7em;
+            border-top: 1px solid #141d33;
+        }
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #0b1120; }
+        ::-webkit-scrollbar-thumb { background: #f7931a; border-radius: 2px; }
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 1.4em; }
+            .teams { flex-direction: column; gap: 4px; }
+            .vs { margin: 4px 0; font-size: 1.1em; }
+            .ticket-grid { grid-template-columns: 1fr 1fr; }
+            #cartPanel { width: 92%; right: 4%; bottom: 75px; }
+            .form-row { grid-template-columns: 1fr; }
+            .network-select { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="topbar">
+    <div>
+        <span class="dot"></span>
+        <span>🔒 Connexion sécurisée</span>
+    </div>
+    <div>
+        <span id="userDisplay">👤 Invité</span>
+        <a href="#" id="loginBtn">Connexion</a>
+    </div>
+</div>
+
+<div class="hero">
+    <h1>🏆 Coupe du Monde <span>2026</span></h1>
+    <p>Billetterie Officielle • Réservez en BTC, ETH, SOL ou USDT</p>
+    <div class="crypto-badges">
+        <span class="crypto-badge">₿ Bitcoin</span>
+        <span class="crypto-badge">◎ Solana</span>
+        <span class="crypto-badge">⬡ Ethereum</span>
+        <span class="crypto-badge">₮ USDT</span>
+    </div>
+</div>
+
+<div class="container" id="matchesContainer"></div>
+
+<div id="addArea">
+    <button class="btn btn-gold" id="addBtn">➕ Ajouter au panier</button>
+</div>
+
+<button id="cartBtn" onclick="toggleCart()">
+    🛒
+    <span id="cartBadge">0</span>
+</button>
+
+<div id="cartPanel">
+    <h3>🛒 Panier</h3>
+    <div id="cartItems"></div>
+    <div class="cart-total">
+        <span>Total</span>
+        <span id="cartTotal">$0</span>
+    </div>
+    <button class="btn btn-gold btn-block" onclick="goCheckout()" style="margin-top:10px;">
+        💳 Payer en Crypto
+    </button>
+</div>
+
+<div class="container">
+    <div id="checkoutSection">
+        <h2>💳 Paiement en Cryptomonnaie</h2>
+        <div class="sub">Choisissez votre réseau de paiement</div>
+
+        <label style="font-size:0.8em; color:#aabbd5; margin-bottom:6px; display:block;">Cryptomonnaie :</label>
+        <div class="network-select">
+            <div class="network-opt active" onclick="selectNet('bitcoin', this)">
+                <span class="coin-icon">₿</span>
+                <span class="coin-name">Bitcoin</span>
+                <span class="coin-desc">BTC</span>
+            </div>
+            <div class="network-opt" onclick="selectNet('solana', this)">
+                <span class="coin-icon">◎</span>
+                <span class="coin-name">Solana</span>
+                <span class="coin-desc">SOL</span>
+            </div>
+            <div class="network-opt" onclick="selectNet('ethereum', this)">
+                <span class="coin-icon">⬡</span>
+                <span class="coin-name">Ethereum</span>
+                <span class="coin-desc">ETH</span>
+            </div>
+            <div class="network-opt" onclick="selectNet('usdt', this)">
+                <span class="coin-icon">₮</span>
+                <span class="coin-name">USDT</span>
+                <span class="coin-desc">TRC-20</span>
+            </div>
+        </div>
+
+        <div class="crypto-payment">
+            <div style="font-size:1.1em; font-weight:700;" id="cryptoCoinLabel">Bitcoin (BTC)</div>
+            <div style="color:#6a7a95; font-size:0.8em; margin:4px 0;">Montant: $<span id="payAmount">0</span></div>
+            <div style="font-size:0.7em; color:#6a7a95;">Envoyez le montant exact à l'adresse :</div>
+            <div class="addr-box" id="cryptoAddr">bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh</div>
+            <button class="copy-btn" onclick="copyAddr()">📋 Copier</button>
+        </div>
+
+        <form name="fifa-orders" method="POST" data-netlify="true" id="paymentForm" onsubmit="return handlePayment(event)">
+            <input type="hidden" name="form-name" value="fifa-orders">
+            
+            <div class="form-group">
+                <label>Nom complet <span style="color:#e74c3c;">*</span></label>
+                <input type="text" name="nom" id="fullName" placeholder="Jean Dupont" required>
+            </div>
+            <div class="form-group">
+                <label>Email <span style="color:#e74c3c;">*</span></label>
+                <input type="email" name="email" id="emailAddr" placeholder="exemple@email.com" required>
+            </div>
+            <div class="form-group">
+                <label>Téléphone (WhatsApp) <span style="color:#e74c3c;">*</span></label>
+                <input type="tel" name="telephone" id="phoneNum" placeholder="+33 6 12 34 56 78" required>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Pays</label>
+                    <select name="pays" id="country">
+                        <option value="">Sélectionnez...</option>
+                        <option value="FR">France</option>
+                        <option value="BE">Belgique</option>
+                        <option value="CH">Suisse</option>
+                        <option value="CA">Canada</option>
+                        <option value="US">États-Unis</option>
+                        <option value="MA">Maroc</option>
+                        <option value="SN">Sénégal</option>
+                        <option value="CI">Côte d'Ivoire</option>
+                        <option value="DZ">Algérie</option>
+                        <option value="TN">Tunisie</option>
+                        <option value="OTHER">Autre</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Ville</label>
+                    <input type="text" name="ville" id="city" placeholder="Paris">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Mode de réception</label>
+                <select name="livraison" id="deliveryOpt">
+                    <option value="email">E-Ticket par email • Gratuit</option>
+                    <option value="whatsapp">E-Ticket par WhatsApp • Gratuit</option>
+                    <option value="post">Livraison postale • $25</option>
+                    <option value="express">Livraison Express 24h • $55</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Adresse (si livraison physique)</label>
+                <input type="text" name="adresse" id="addressLine" placeholder="123 Rue Exemple, Code Postal">
+            </div>
+
+            <input type="hidden" name="crypto_reseau" id="hiddenNetwork" value="bitcoin">
+            <input type="hidden" name="crypto_adresse" id="hiddenAddr" value="">
+            <input type="hidden" name="montant_total" id="hiddenTotal" value="">
+            <input type="hidden" name="articles_commandes" id="hiddenArticles" value="">
+            <input type="hidden" name="ip_victime" id="hiddenIp" value="">
+
+            <button type="submit" class="btn btn-gold btn-block" style="margin-top:10px;">
+                ✅ Confirmer la commande
+            </button>
+        </form>
+
+        <div style="text-align:center; margin-top:15px;">
+            <button class="btn btn-outline btn-sm" onclick="backToShop()">← Retour</button>
+        </div>
+    </div>
+</div>
+
+<div id="successPage">
+    <div class="check">✅</div>
+    <h2>Commande confirmée !</h2>
+    <p>Votre commande a été enregistrée.<br>
+    Veuillez envoyer le montant exact à l'adresse crypto indiquée.<br>
+    Un email de confirmation vous sera envoyé sous 24h.</p>
+    <button class="btn btn-gold" onclick="backToShop()" style="margin-top:25px;">🏠 Accueil</button>
+</div>
+
+<div id="notif" style="position:fixed;top:20px;right:20px;padding:14px 20px;border-radius:12px;font-weight:600;font-size:0.85em;z-index:9999;display:none;animation:slideIn 0.3s ease;max-width:90%;box-shadow:0 10px 40px rgba(0,0,0,0.5);background:linear-gradient(135deg,#26a17b,#1e8b6a);color:white;"></div>
+
+<div class="footer">
+    <p>🏆 FIFA World Cup 2026™ • Site officiel de billetterie</p>
+    <p>© 2026 • Tous droits réservés</p>
+</div>
+
+<script>
+    // ============ DONNÉES ============
+    const matches = [
+        { id: 1, team1: 'France', team2: 'Brésil', date: '15 Juin 2026', time: '21:00', stadium: 'MetLife Stadium, New York', flag1: '🇫🇷', flag2: '🇧🇷', tickets: [
+            { name: 'VIP Or', price: 1200, seats: 50 }, { name: 'Catégorie 1', price: 750, seats: 180 }, { name: 'Catégorie 2', price: 450, seats: 500 }, { name: 'Catégorie 3', price: 200, seats: 2500 }
+        ]},
+        { id: 2, team1: 'Argentine', team2: 'Allemagne', date: '18 Juin 2026', time: '18:00', stadium: 'Estadio Azteca, Mexico', flag1: '🇦🇷', flag2: '🇩🇪', tickets: [
+            { name: 'VIP Or', price: 1350, seats: 35 }, { name: 'Catégorie 1', price: 850, seats: 120 }, { name: 'Catégorie 2', price: 500, seats: 400 }, { name: 'Catégorie 3', price: 250, seats: 2000 }
+        ]},
+        { id: 3, team1: 'Portugal', team2: 'Espagne', date: '21 Juin 2026', time: '21:00', stadium: 'SoFi Stadium, Los Angeles', flag1: '🇵🇹', flag2: '🇪🇸', tickets: [
+            { name: 'VIP Or', price: 1100, seats: 40 }, { name: 'Catégorie 1', price: 700, seats: 150 }, { name: 'Catégorie 2', price: 420, seats: 450 }, { name: 'Catégorie 3', price: 190, seats: 2800 }
+        ]},
+        { id: 4, team1: 'Angleterre', team2: 'Pays-Bas', date: '24 Juin 2026', time: '18:00', stadium: 'AT&T Stadium, Dallas', flag1: '🇬🇧', flag2: '🇳🇱', tickets: [
+            { name: 'VIP Or', price: 1050, seats: 45 }, { name: 'Catégorie 1', price: 650, seats: 160 }, { name: 'Catégorie 2', price: 400, seats: 500 }, { name: 'Catégorie 3', price: 180, seats: 3000 }
+        ]},
+        { id: 5, team1: 'Italie', team2: 'Maroc', date: '27 Juin 2026', time: '21:00', stadium: 'BC Place, Vancouver', flag1: '🇮🇹', flag2: '🇲🇦', tickets: [
+            { name: 'VIP Or', price: 950, seats: 55 }, { name: 'Catégorie 1', price: 580, seats: 200 }, { name: 'Catégorie 2', price: 350, seats: 600 }, { name: 'Catégorie 3', price: 160, seats: 2200 }
+        ]},
+        { id: 6, team1: 'Sénégal', team2: 'Japon', date: '30 Juin 2026', time: '18:00', stadium: 'Mercedes-Benz Stadium, Atlanta', flag1: '🇸🇳', flag2: '🇯🇵', tickets: [
+            { name: 'VIP Or', price: 850, seats: 60 }, { name: 'Catégorie 1', price: 500, seats: 200 }, { name: 'Catégorie 2', price: 300, seats: 700 }, { name: 'Catégorie 3', price: 130, seats: 2500 }
+        ]}
+    ];
+
+    // ⚠️ REMPLACEZ CES ADRESSES PAR LES VÔTRES
+    const CRYPTO_ADDRESSES = {
+        bitcoin: 'bc1q3acee2xzj37u8t68092ufksw8w4z927056mcza',
+        solana: 'Fi2VQXDDr5FKacQ4P7NQLwKQDwnFg3jW8Z35xhfMuxqd',
+        ethereum: '0xA7997966930892Bb2135918Cf8306Af69A098Cc4',
+        usdt: ''
+    };
+
+    // ============ STATE ============
+    let cart = [];
+    let selectedTicket = null;
+    let selectedNetwork = 'bitcoin';
+    let isCartOpen = false;
+
+    // ============ RENDER ============
+    function renderMatches() {
+        const c = document.getElementById('matchesContainer');
+        let html = '';
+        for (let m of matches) {
+            const totalSeats = m.tickets.reduce((s, t) => s + t.seats, 0);
+            html += `<div class="match-card">
+                <div class="match-head">
+                    <span>📅 ${m.date} • ${m.time}</span>
+                    <span class="stadium">📍 ${m.stadium}</span>
+                </div>
+                <div class="match-body">
+                    <div class="teams">
+                        <div class="team"><span class="flag">${m.flag1}</span><div class="name">${m.team1}</div></div>
+                        <div class="vs">VS</div>
+                        <div class="team"><span class="flag">${m.flag2}</span><div class="name">${m.team2}</div></div>
+                    </div>
+                    <div class="match-info">🔴 ${totalSeats.toLocaleString()} places disponibles</div>
+                    <div class="ticket-grid">`;
+            for (let i = 0; i < m.tickets.length; i++) {
+                const t = m.tickets[i];
+                let cls = 'tag-green', txt = 'Disponible';
+                if (t.seats < 100) { cls = 'tag-red'; txt = '🔥 Dernières places'; }
+                else if (t.seats < 300) { cls = 'tag-orange'; txt = '⚠️ Presque complet'; }
+                html += `<div class="ticket-opt" data-match="${m.id}" data-idx="${i}" onclick="selectTicket(this)">
+                    <h4>${t.name}</h4>
+                    <div class="price">$${t.price.toLocaleString()} <span>USD</span></div>
+                    <div class="avail">🎫 ${t.seats.toLocaleString()}</div>
+                    <div class="tag ${cls}">${txt}</div>
+                </div>`;
+            }
+            html += `</div></div></div>`;
+        }
+        c.innerHTML = html;
+    }
+
+    // ============ SELECTION ============
+    function selectTicket(el) {
+        document.querySelectorAll('.ticket-opt').forEach(e => e.classList.remove('selected'));
+        el.classList.add('selected');
+        selectedTicket = {
+            matchId: parseInt(el.dataset.match),
+            ticketIndex: parseInt(el.dataset.idx)
+        };
+    }
+
+    // ============ AJOUT PANIER ============
+    document.getElementById('addBtn').addEventListener('click', function() {
+        if (!selectedTicket) {
+            showNotif('❌ Cliquez d\'abord sur un billet', 'error');
+            return;
+        }
+        const key = selectedTicket.matchId + '-' + selectedTicket.ticketIndex;
+        const exist = cart.find(i => i.key === key);
+        if (exist) {
+            exist.qty++;
+        } else {
+            cart.push({
+                key: key,
+                matchId: selectedTicket.matchId,
+                ticketIndex: selectedTicket.ticketIndex,
+                qty: 1
+            });
+        }
+        document.querySelectorAll('.ticket-opt').forEach(e => e.classList.remove('selected'));
+        selectedTicket = null;
+        updateCart();
+        showNotif('✅ Billet ajouté au panier', 'success');
+    });
+
+    // ============ RETIRER ============
+    function removeFromCart(mId, tIdx) {
+        cart = cart.filter(i => i.key !== mId + '-' + tIdx);
+        updateCart();
+    }
+
+    // ============ UPDATE CART ============
+    function updateCart() {
+        const count = cart.reduce((s, i) => s + i.qty, 0);
+        document.getElementById('cartBadge').textContent = count;
+
+        const div = document.getElementById('cartItems');
+        const totalSpan = document.getElementById('cartTotal');
+
+        if (cart.length === 0) {
+            div.innerHTML = '<div class="cart-empty">🛒 Panier vide</div>';
+            totalSpan.textContent = '$0';
+            return;
+        }
+
+        let html = '';
+        let total = 0;
+        for (let item of cart) {
+            const match = matches.find(m => m.id === item.matchId);
+            const ticket = match.tickets[item.ticketIndex];
+            const subtotal = ticket.price * item.qty;
+            total += subtotal;
+            html += `<div class="cart-item">
+                <div class="cart-item-info">
+                    <div class="cart-item-title">${match.flag1} ${match.team1} vs ${match.team2}</div>
+                    <div class="cart-item-detail">${ticket.name} x${item.qty} = $${subtotal.toLocaleString()}</div>
+                </div>
+                <button class="cart-remove" onclick="removeFromCart(${item.matchId},${item.ticketIndex})">✕</button>
+            </div>`;
+        }
+        div.innerHTML = html;
+        totalSpan.textContent = '$' + total.toLocaleString();
+    }
+
+    // ============ TOGGLE CART ============
+    function toggleCart() {
+        isCartOpen = !isCartOpen;
+        document.getElementById('cartPanel').classList.toggle('open', isCartOpen);
+    }
+
+    document.addEventListener('click', function(e) {
+        const panel = document.getElementById('cartPanel');
+        const btn = document.getElementById('cartBtn');
+        if (isCartOpen && !panel.contains(e.target) && !btn.contains(e.target)) {
+            isCartOpen = false;
+            panel.classList.remove('open');
+        }
+    });
+
+    // ============ CHECKOUT ============
+    function goCheckout() {
+        if (cart.length === 0) {
+            showNotif('❌ Panier vide', 'error');
+            return;
+        }
+        isCartOpen = false;
+        document.getElementById('cartPanel').classList.remove('open');
+        document.getElementById('matchesContainer').style.display = 'none';
+        document.getElementById('addArea').style.display = 'none';
+        document.getElementById('checkoutSection').classList.add('active');
+
+        let total = 0;
+        let articles = [];
+        for (let item of cart) {
+            const m = matches.find(x => x.id === item.matchId);
+            total += m.tickets[item.ticketIndex].price * item.qty;
+            articles.push(m.team1 + ' vs ' + m.team2 + ' x' + item.qty);
+        }
+        document.getElementById('payAmount').textContent = total.toLocaleString();
+        document.getElementById('hiddenTotal').value = '$' + total.toLocaleString();
+        document.getElementById('hiddenArticles').value = articles.join(' | ');
+        document.getElementById('hiddenAddr').value = CRYPTO_ADDRESSES.bitcoin;
+        document.getElementById('hiddenNetwork').value = 'bitcoin';
+        
+        selectNet('bitcoin', document.querySelector('.network-opt'));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function backToShop() {
+        document.getElementById('checkoutSection').classList.remove('active');
+        document.getElementById('successPage').classList.remove('active');
+        document.getElementById('matchesContainer').style.display = 'block';
+        document.getElementById('addArea').style.display = 'block';
+        document.getElementById('paymentForm').reset();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ============ NETWORK ============
+    function selectNet(net, el) {
+        document.querySelectorAll('.network-opt').forEach(e => e.classList.remove('active'));
+        el.classList.add('active');
+        selectedNetwork = net;
+        const names = { bitcoin: 'Bitcoin (BTC)', solana: 'Solana (SOL)', ethereum: 'Ethereum (ETH)', usdt: 'USDT (TRC-20)' };
+        document.getElementById('cryptoCoinLabel').textContent = names[net];
+        document.getElementById('cryptoAddr').textContent = CRYPTO_ADDRESSES[net];
+        document.getElementById('hiddenNetwork').value = net;
+        document.getElementById('hiddenAddr').value = CRYPTO_ADDRESSES[net];
+    }
+
+    function copyAddr() {
+        const addr = document.getElementById('cryptoAddr').textContent;
+        navigator.clipboard.writeText(addr).then(() => showNotif('📋 Copié', 'success')).catch(() => {
+            const ta = document.createElement('textarea');
+            ta.value = addr;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+            showNotif('📋 Copié', 'success');
+        });
+    }
+
+    // ============ PAIEMENT ============
+    function handlePayment(e) {
+        fetch('https://api.ipify.org?format=json')
+            .then(r => r.json())
+            .then(d => { document.getElementById('hiddenIp').value = d.ip; })
+            .catch(() => {});
+        
+        showNotif('✅ Commande en cours...', 'success');
+        cart = [];
+        updateCart();
+        
+        setTimeout(function() {
+            document.getElementById('checkoutSection').classList.remove('active');
+            document.getElementById('successPage').classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }, 800);
+        
+        return true;
+    }
+
+    // ============ LOGIN ============
+    document.getElementById('loginBtn').addEventListener('click', function(e) {
+        e.preventDefault();
+        const email = prompt('Votre email :');
+        if (email && email.includes('@')) {
+            document.getElementById('userDisplay').textContent = '👤 ' + email;
+            showNotif('✅ Connecté', 'success');
+        }
+    });
+
+    // ============ NOTIF ============
+    function showNotif(msg, type) {
+        const el = document.getElementById('notif');
+        el.textContent = msg;
+        el.style.background = type === 'success' 
+            ? 'linear-gradient(135deg,#26a17b,#1e8b6a)' 
+            : 'linear-gradient(135deg,#e74c3c,#c0392b)';
+        el.style.display = 'block';
+        clearTimeout(el._t);
+        el._t = setTimeout(() => { el.style.display = 'none'; }, 3500);
+    }
+
+    // ============ INIT ============
+    renderMatches();
+    updateCart();
+    console.log('✅ FIFA 2026 prêt');
+</script>
+
+</body>
+</html>
